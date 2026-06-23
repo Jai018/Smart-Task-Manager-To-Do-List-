@@ -8,7 +8,6 @@
 [![Flask](https://img.shields.io/badge/Flask-3.0.3-000000?style=flat-square&logo=flask)](https://flask.palletsprojects.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47a248?style=flat-square&logo=mongodb)](https://www.mongodb.com/)
 [![JWT](https://img.shields.io/badge/JWT-Auth-d63aff?style=flat-square&logo=jsonwebtokens)](https://jwt.io/)
-[![Gemini AI](https://img.shields.io/badge/Gemini-AI-4285f4?style=flat-square&logo=google)](https://ai.google.dev/)
 
 **A production-ready full-stack task management system with AI features, Kanban boards, team collaboration, and a stunning dark-mode UI.**
 
@@ -48,12 +47,6 @@
 - **Optimistic UI** updates with error rollback
 - Priority color indicators per card
 
-### 👥 Team Collaboration
-- Create teams and **invite via email** or share invite codes
-- Assign tasks to team members
-- **Team Activity Feed**
-- Shared task boards
-
 ### 📈 Analytics Dashboard
 - **Overview Stats**: Total, Completed, In Progress, Overdue, Due Today
 - **Productivity Rate** with progress bar
@@ -62,12 +55,6 @@
 - **Monthly Reports** — Line chart with high-priority tracking
 - **Category Distribution** — Progress bar breakdown
 - **Team Performance** — Per-member completion rates
-
-### 🤖 AI Features (Google Gemini)
-- **AI Task Breakdown** — Split any task into 5-8 actionable subtasks
-- **Smart Priority Prediction** — AI suggests High/Medium/Low with reasoning
-- **AI Chat Assistant** — Natural language queries about your tasks
-- **Productivity Insights** — AI-generated personal performance analysis
 
 ### 🎨 UI/UX
 - **Premium Dark Mode** design (with light mode support)
