@@ -81,7 +81,7 @@
                            │
 ┌──────────────────────────▼──────────────────────────────┐
 │              MongoDB Atlas                               │
-│   users  │  tasks  │  teams  │  comments  │  activities  │
+│   users  │  tasks  │  comments  │  activities  │
 │   refresh_tokens  │  GridFS (file storage)               │
 └────────────────────────────────────────────────────────┘
 ```
@@ -94,7 +94,6 @@
 |---|---|
 | `users` | User accounts, roles, auth tokens, login activity |
 | `tasks` | Tasks with all metadata, attachments, comments refs |
-| `teams` | Team info, members, invite codes |
 | `comments` | Task comments with author info |
 | `activities` | Activity feed events |
 | `refresh_tokens` | Hashed refresh tokens with TTL expiry |
@@ -108,7 +107,6 @@
 - Python 3.11+
 - Node.js 18+
 - MongoDB Atlas account (free tier works)
-- Google Gemini API key (free at [ai.google.dev](https://ai.google.dev))
 
 ### Backend Setup
 
@@ -161,7 +159,6 @@ JWT_SECRET_KEY=your-jwt-secret
 MAIL_USERNAME=your@gmail.com
 MAIL_PASSWORD=your-app-password
 GOOGLE_CLIENT_ID=your-google-client-id
-GEMINI_API_KEY=your-gemini-api-key
 FRONTEND_URL=http://localhost:5173
 ```
 
