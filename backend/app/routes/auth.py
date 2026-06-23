@@ -54,7 +54,8 @@ def register():
     # Hash password
     hashed_pw = bcrypt.generate_password_hash(password).decode('utf-8')
 
-    # Generate email verification token
+    # In development mode, auto-verify accounts (no email server needed)
+    is_dev = current_app.config.get('DEBUG', False)
     verify_token = generate_secure_token(32)
     verify_expires = utc_now() + timedelta(seconds=current_app.config['EMAIL_VERIFY_EXPIRES'])
 
@@ -65,13 +66,13 @@ def register():
         'password': hashed_pw,
         'role': 'user',
         'avatar': f"https://ui-avatars.com/api/?name={name.replace(' ', '+')}&background=6366f1&color=fff&size=128",
-        'is_verified': False,
+        'is_verified': is_dev,  # Auto-verify in development; requires email verification in production
         'is_active': True,
         'is_locked': False,
         'failed_login_attempts': 0,
         'google_id': None,
-        'email_verification_token': verify_token,
-        'email_verification_expires': verify_expires,
+        'email_verification_token': None if is_dev else verify_token,
+        'email_verification_expires': None if is_dev else verify_expires,
         'password_reset_token': None,
         'password_reset_expires': None,
         'teams': [],
@@ -83,15 +84,20 @@ def register():
 
     result = mongo.db.users.insert_one(user)
 
-    # Send verification email
-    try:
-        send_verification_email(email, name, verify_token)
-    except Exception as e:
-        current_app.logger.error(f"Verification email failed: {e}")
+    # Send verification email (only in production / when email is configured)
+    if not is_dev:
+        try:
+            send_verification_email(email, name, verify_token)
+        except Exception as e:
+            current_app.logger.error(f"Verification email failed: {e}")
+
+    msg = ("Account created successfully! You can now log in."
+           if is_dev else
+           "Account created! Please check your email to verify your account.")
 
     return success_response(
         data={'user_id': str(result.inserted_id)},
-        message="Account created! Please check your email to verify your account.",
+        message=msg,
         status_code=201
     )
 

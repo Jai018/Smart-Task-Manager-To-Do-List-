@@ -14,7 +14,6 @@ import DashboardPage from './pages/DashboardPage';
 import TasksPage    from './pages/TasksPage';
 import KanbanPage   from './pages/KanbanPage';
 import AnalyticsPage from './pages/AnalyticsPage';
-import AIPage       from './pages/AIPage';
 
 // Lazy-loaded pages (stubs for now)
 const TeamsPage   = React.lazy(() => import('./pages/TeamsPage'));
@@ -93,11 +92,6 @@ export default function App() {
             <Route path="/analytics" element={
               <ProtectedRoute>
                 <AppLayout><AnalyticsPage /></AppLayout>
-              </ProtectedRoute>
-            } />
-            <Route path="/ai" element={
-              <ProtectedRoute>
-                <AppLayout><AIPage /></AppLayout>
               </ProtectedRoute>
             } />
             <Route path="/profile" element={

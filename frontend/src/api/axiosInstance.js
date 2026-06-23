@@ -35,16 +35,30 @@ const processQueue = (error, token = null) => {
   failedQueue = [];
 };
 
+// Detect if a 401 error is specifically a token expiry (not a wrong password etc.)
+function isTokenExpiredError(error) {
+  if (error.response?.status !== 401) return false;
+  const errMsg = (error.response?.data?.error || '').toLowerCase();
+  return (
+    errMsg.includes('expired') ||
+    errMsg.includes('signature') ||
+    errMsg.includes('token') ||
+    error.response?.data?.code === 'TOKEN_EXPIRED'
+  );
+}
+
 axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
 
-    if (
-      error.response?.status === 401 &&
-      error.response?.data?.code === 'TOKEN_EXPIRED' &&
-      !originalRequest._retry
-    ) {
+    // Don't retry refresh calls themselves
+    if (originalRequest?.url?.includes('/auth/refresh')) {
+      _logoutUser();
+      return Promise.reject(error);
+    }
+
+    if (isTokenExpiredError(error) && !originalRequest._retry) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -62,6 +76,7 @@ axiosInstance.interceptors.response.use(
       const refreshToken = localStorage.getItem('refresh_token');
       if (!refreshToken) {
         isRefreshing = false;
+        processQueue(error, null);
         _logoutUser();
         return Promise.reject(error);
       }
@@ -73,7 +88,7 @@ axiosInstance.interceptors.response.use(
 
         const { access_token, refresh_token } = res.data.data;
         localStorage.setItem('access_token', access_token);
-        localStorage.setItem('refresh_token', refresh_token);
+        if (refresh_token) localStorage.setItem('refresh_token', refresh_token);
 
         axiosInstance.defaults.headers.common.Authorization = `Bearer ${access_token}`;
         processQueue(null, access_token);

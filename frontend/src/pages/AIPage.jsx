@@ -37,11 +37,7 @@ export default function AIPage() {
       const res = await aiApi.chat(text);
       setMessages(prev => [...prev, { role: 'ai', content: res.data.data.reply }]);
     } catch (err) {
-      if (!err.response || err.code === 'ERR_NETWORK') {
-        setMessages(prev => [...prev, { role: 'ai', content: "⚡ **Demo Mode Active:** The backend is offline so I can't reach the Gemini API right now.\n\nTo talk to me, please start the Python Flask server and add your Google Gemini API key to the `.env` file!" }]);
-      } else {
-        setMessages(prev => [...prev, { role: 'ai', content: "⚠️ Sorry, I couldn't process your request. Please try again." }]);
-      }
+      setMessages(prev => [...prev, { role: 'ai', content: "⚠️ Sorry, I couldn't process your request right now. Please try again." }]);
     } finally {
       setLoading(false);
     }

@@ -8,6 +8,7 @@ if sys.stdout.encoding != 'utf-8':
 if sys.stderr.encoding != 'utf-8':
     sys.stderr.reconfigure(encoding='utf-8')
 from flask import Flask, jsonify
+# pyrefly: ignore [missing-import]
 from dotenv import load_dotenv
 
 from app.config import config_map
@@ -19,6 +20,7 @@ load_dotenv()
 def create_app(config_name=None):
     """Create and configure the Flask application."""
     app = Flask(__name__)
+    app.url_map.strict_slashes = False  # Prevent 308 redirects that strip Authorization header
 
     # Load configuration
     config_name = config_name or os.environ.get('FLASK_ENV', 'development')

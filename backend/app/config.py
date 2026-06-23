@@ -56,6 +56,9 @@ class Config:
 class DevelopmentConfig(Config):
     DEBUG = True
     RATELIMIT_ENABLED = False
+    # Long-lived tokens for local dev — no session timeouts
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(days=7)
+    JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=30)
 
 
 class ProductionConfig(Config):

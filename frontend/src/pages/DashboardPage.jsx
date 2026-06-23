@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { analyticsApi, aiApi } from '../api/analyticsApi';
+import { analyticsApi } from '../api/analyticsApi';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, Legend
@@ -23,7 +23,6 @@ export default function DashboardPage() {
   const [overview, setOverview] = useState(null);
   const [trends, setTrends] = useState([]);
   const [weekly, setWeekly] = useState(null);
-  const [insights, setInsights] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -42,8 +41,6 @@ export default function DashboardPage() {
       setTrends(trendsRes.data.data.trends || []);
       setWeekly(weeklyRes.data.data);
 
-      // Load AI insights in background
-      aiApi.insights().then(r => setInsights(r.data.data.insights)).catch(() => {});
     } catch (err) {
       if (!err.response || err.code === 'ERR_NETWORK') {
         // --- Demo Mode Fallback ---
@@ -90,7 +87,6 @@ export default function DashboardPage() {
           status_breakdown: { completed, in_progress: inProgress, review, todo }
         });
 
-        setInsights('💡 (Demo Mode) Keep creating tasks! Connect your backend to unlock AI Productivity Insights and real trend analysis.');
       } else {
         toast.error('Failed to load dashboard data');
       }
@@ -235,19 +231,6 @@ export default function DashboardPage() {
           )}
         </div>
       </div>
-
-      {/* AI Insights */}
-      {insights && (
-        <div className="card" style={{ marginBottom: '1.5rem', background: 'linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08))' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-            <div style={{ width: 36, height: 36, background: 'var(--gradient-primary)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem' }}>🤖</div>
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>AI Productivity Insights</h3>
-          </div>
-          <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
-            {insights}
-          </div>
-        </div>
-      )}
 
       {/* Priority Breakdown */}
       {overview?.priority_breakdown && (

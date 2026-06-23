@@ -5,12 +5,10 @@ import { logoutUser } from '../../store/slices/authSlice';
 import toast from 'react-hot-toast';
 
 const NAV_ITEMS = [
-  { icon: '📊', label: 'Dashboard',  path: '/dashboard' },
-  { icon: '✅', label: 'My Tasks',   path: '/tasks' },
+  { icon: '📊', label: 'Dashboard',   path: '/dashboard' },
+  { icon: '✅', label: 'My Tasks',    path: '/tasks' },
   { icon: '🗂️', label: 'Kanban Board', path: '/kanban' },
-  { icon: '👥', label: 'Teams',      path: '/teams' },
-  { icon: '📈', label: 'Analytics',  path: '/analytics' },
-  { icon: '🤖', label: 'AI Assistant', path: '/ai' },
+  { icon: '📈', label: 'Analytics',   path: '/analytics' },
 ];
 
 const ADMIN_ITEMS = [

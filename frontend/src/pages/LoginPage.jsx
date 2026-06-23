@@ -156,54 +156,6 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Demo Quick-Fill */}
-        <button
-          id="demo-fill-btn"
-          type="button"
-          onClick={fillDemo}
-          style={{
-            width: '100%',
-            marginTop: '0.75rem',
-            padding: '0.75rem',
-            background: 'rgba(99,102,241,0.08)',
-            border: '1px dashed rgba(99,102,241,0.4)',
-            borderRadius: 'var(--radius-md)',
-            color: 'var(--primary-300)',
-            cursor: 'pointer',
-            fontSize: '0.875rem',
-            fontWeight: 600,
-            transition: 'all 0.2s',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '0.5rem',
-          }}
-          onMouseEnter={e => e.target.style.background = 'rgba(99,102,241,0.15)'}
-          onMouseLeave={e => e.target.style.background = 'rgba(99,102,241,0.08)'}
-        >
-          ⚡ Fill Demo Credentials
-        </button>
-
-        {/* Sample credentials box */}
-        <div style={{
-          marginTop: '1rem',
-          background: 'var(--bg-secondary)',
-          border: '1px solid var(--border-default)',
-          borderRadius: 'var(--radius-md)',
-          padding: '0.75rem 1rem',
-          fontSize: '0.8125rem',
-        }}>
-          <div style={{ fontWeight: 700, marginBottom: '0.4rem', color: 'var(--text-secondary)' }}>
-            📋 Demo Credentials:
-          </div>
-          <div style={{ color: 'var(--text-muted)', lineHeight: 1.8 }}>
-            Email: <strong style={{ color: 'var(--text-primary)' }}>john@example.com</strong><br />
-            Password: <strong style={{ color: 'var(--text-primary)' }}>Admin@1234</strong>
-          </div>
-          <div style={{ marginTop: '0.4rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>
-            ℹ️ First register with these credentials on the Sign Up page, then log in here.
-          </div>
-        </div>
 
         {/* Divider */}
         <div className="auth-divider">

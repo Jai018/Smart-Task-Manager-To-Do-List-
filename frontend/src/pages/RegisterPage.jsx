@@ -115,19 +115,7 @@ export default function RegisterPage() {
           <p className="auth-subtitle">Start managing tasks smarter</p>
         </div>
 
-        {/* Demo mode notice */}
-        <div style={{
-          background: 'rgba(99,102,241,0.08)',
-          border: '1px solid rgba(99,102,241,0.25)',
-          borderRadius: 'var(--radius-md)',
-          padding: '0.75rem 1rem',
-          marginBottom: '1rem',
-          fontSize: '0.8125rem',
-          color: 'var(--primary-300)',
-          lineHeight: 1.5,
-        }}>
-          💡 <strong>Demo Mode available</strong> — if the backend is offline, your account will be saved locally so you can explore the app.
-        </div>
+
 
         {/* Error banner */}
         {error && (
@@ -302,21 +290,7 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        {/* Sample credentials hint */}
-        <div style={{
-          marginTop: '1rem',
-          background: 'var(--bg-secondary)',
-          border: '1px solid var(--border-default)',
-          borderRadius: 'var(--radius-md)',
-          padding: '0.75rem 1rem',
-          fontSize: '0.8125rem',
-          color: 'var(--text-muted)',
-        }}>
-          <div style={{ fontWeight: 700, marginBottom: '0.4rem', color: 'var(--text-secondary)' }}>📋 Sample Credentials to Try:</div>
-          <div>Name: <strong style={{ color: 'var(--text-primary)' }}>John Doe</strong></div>
-          <div>Email: <strong style={{ color: 'var(--text-primary)' }}>john@example.com</strong></div>
-          <div>Password: <strong style={{ color: 'var(--text-primary)' }}>Admin@1234</strong></div>
-        </div>
+
 
         <p style={{ textAlign: 'center', marginTop: '1.5rem', color: 'var(--text-muted)', fontSize: '0.875rem' }}>
           Already have an account?{' '}

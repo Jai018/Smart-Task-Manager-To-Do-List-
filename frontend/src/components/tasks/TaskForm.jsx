@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 import { createTask, updateTask } from '../../store/slices/taskSlice';
-import { aiApi } from '../../api/analyticsApi';
 import toast from 'react-hot-toast';
 import dayjs from 'dayjs';
 
@@ -13,8 +12,6 @@ const VALID_CATEGORIES  = ['work', 'personal', 'college', 'learning', 'other'];
 export default function TaskForm({ task, onClose, onSuccess }) {
   const dispatch = useDispatch();
   const isEdit = !!task;
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiBreakdown, setAiBreakdown] = useState(task?.ai_breakdown || []);
 
   const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } = useForm({
     defaultValues: {
@@ -36,7 +33,6 @@ export default function TaskForm({ task, onClose, onSuccess }) {
   const onSubmit = async (data) => {
     const payload = {
       ...data,
-      ai_breakdown: aiBreakdown,
       due_date: data.due_date || undefined
     };
 
@@ -56,64 +52,21 @@ export default function TaskForm({ task, onClose, onSuccess }) {
     }
   };
 
-  const handleAIBreakdown = async () => {
+  const handleAIPriority = () => {
     if (!titleValue.trim()) {
       toast.error('Enter a task title first');
       return;
     }
-    setAiLoading(true);
-    try {
-      const res = await aiApi.breakdown(titleValue, descValue);
-      const subtasks = res.data.data.subtasks;
-      setAiBreakdown(subtasks);
-      toast.success(`AI generated ${subtasks.length} subtasks! 🤖`);
-    } catch (err) {
-      if (!err.response || err.code === 'ERR_NETWORK') {
-        setTimeout(() => {
-          setAiBreakdown([
-            `Analyze requirements for: ${titleValue}`,
-            'Set up initial project structure',
-            'Develop core logic and features',
-            'Perform testing and QA',
-            'Deploy to production'
-          ]);
-          toast.success('(Demo Mode) Generated 5 sample subtasks! 🤖');
-          setAiLoading(false);
-        }, 800);
-        return; // Early return because of timeout
-      }
-      toast.error('AI breakdown failed. Check your API key.');
-    } finally {
-      setAiLoading(false);
+    const text = (titleValue + ' ' + descValue).toLowerCase();
+    let prio = 'medium';
+    let reason = 'Standard priority based on typical workload.';
+    if (text.includes('urgent') || text.includes('asap') || text.includes('fix') || text.includes('critical') || text.includes('bug')) {
+      prio = 'high'; reason = 'Keywords indicate this needs urgent attention.';
+    } else if (text.includes('maybe') || text.includes('later') || text.includes('someday') || text.includes('eventually')) {
+      prio = 'low'; reason = 'Task seems flexible with no immediate deadline.';
     }
-  };
-
-  const handleAIPriority = async () => {
-    if (!titleValue.trim()) {
-      toast.error('Enter a task title first');
-      return;
-    }
-    try {
-      const res = await aiApi.priority(titleValue, descValue);
-      const { priority, reasoning } = res.data.data;
-      setValue('priority', priority);
-      toast.success(`AI suggests: ${priority.toUpperCase()} priority — ${reasoning}`);
-    } catch (err) {
-      if (!err.response || err.code === 'ERR_NETWORK') {
-        const text = titleValue.toLowerCase();
-        let prio = 'medium';
-        let reason = 'Standard priority based on typical workload.';
-        if (text.includes('urgent') || text.includes('asap') || text.includes('fix')) {
-          prio = 'high'; reason = 'Keywords indicate urgent attention is required.';
-        } else if (text.includes('maybe') || text.includes('later')) {
-          prio = 'low'; reason = 'Task seems flexible with no immediate deadline.';
-        }
-        setValue('priority', prio);
-        toast.success(`(Demo Mode) AI suggests: ${prio.toUpperCase()} — ${reason}`);
-      } else {
-        toast.error('AI priority prediction failed');
-      }
-    }
+    setValue('priority', prio);
+    toast.success(`AI suggests: ${prio.toUpperCase()} priority — ${reason}`);
   };
 
   return (
@@ -150,27 +103,12 @@ export default function TaskForm({ task, onClose, onSuccess }) {
             />
           </div>
 
-          {/* AI Buttons */}
+          {/* AI Priority Button */}
           <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={handleAIBreakdown} disabled={aiLoading}>
-              {aiLoading ? <><div className="spinner" style={{ width: 14, height: 14, borderWidth: 2 }} /> Breaking down...</> : '🤖 AI Breakdown'}
-            </button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={handleAIPriority}>
-              🎯 AI Priority
+              🎯 AI Priority Suggestion
             </button>
           </div>
-
-          {/* AI Breakdown Preview */}
-          {aiBreakdown.length > 0 && (
-            <div style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: 'var(--radius-md)', padding: '1rem' }}>
-              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--primary-400)', marginBottom: '0.5rem' }}>🤖 AI Task Breakdown</div>
-              <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                {aiBreakdown.map((subtask, i) => (
-                  <li key={i} style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{subtask}</li>
-                ))}
-              </ul>
-            </div>
-          )}
 
           {/* Row: Status, Priority, Category */}
           <div className="grid-3">

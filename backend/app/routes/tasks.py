@@ -11,6 +11,7 @@ from app.utils.helpers import serialize_doc, utc_now, success_response, error_re
 from app.utils.security import allowed_file, sanitize_filename
 
 tasks_bp = Blueprint('tasks', __name__)
+tasks_bp.strict_slashes = False
 
 VALID_STATUSES = ['todo', 'in_progress', 'review', 'completed']
 VALID_PRIORITIES = ['high', 'medium', 'low']
@@ -28,11 +29,24 @@ def get_tasks(current_user):
     """Get all tasks for current user with filtering, sorting, pagination."""
     user_id = current_user['_id']
     query = {
-        '$or': [
-            {'creator': user_id},
-            {'assignees': user_id}
+        '$and': [
+            {
+                '$or': [
+                    {'creator': user_id},
+                    {'assignees': user_id}
+                ]
+            }
         ]
     }
+
+    # Search query
+    if q := request.args.get('q'):
+        query['$and'].append({
+            '$or': [
+                {'title': {'$regex': q, '$options': 'i'}},
+                {'description': {'$regex': q, '$options': 'i'}}
+            ]
+        })
 
     # Filters
     if status := request.args.get('status'):
